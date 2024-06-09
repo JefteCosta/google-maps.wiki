@@ -124,14 +124,9 @@ A calculadora de preços disponível publicamente permite calcular negócios de 
 | Produto | Uso | Custo mensal |
 | ------- | --- | ------------ |
 | [Air Quality](https://mapsplatform.google.com/intl/pt-BR/maps-products/air-quality/) | | |
-| [API Air Quality](https://developers.google.com/maps/documentation/air-quality?hl=pt-BR) | 1.000 Solicitações | US$ 5
- |
-| [Pollen](https://mapsplatform.google.com/intl/pt-BR/maps-products/pollen/) 
-| | |
-| [API Pollen](https://developers.google.com/maps/documentation/pollen?hl=pt-BR) | 1.000
- Solicitações | US$ 10 |
+| [API Air Quality](https://developers.google.com/maps/documentation/air-quality?hl=pt-BR) | 1.000 Solicitações | US$ 5 |
+| [Pollen](https://mapsplatform.google.com/intl/pt-BR/maps-products/pollen/) | | |
+| [API Pollen](https://developers.google.com/maps/documentation/pollen?hl=pt-BR) | 1.000 Solicitações | US$ 10 |
 | [Solar](https://mapsplatform.google.com/intl/pt-BR/maps-products/solar/) | | |
-| [API Building Insights](https://developers.google.com/maps/documentation/solar?hl=pt-BR)
- | 1.000 Solicitações | US$ 10 |
-| [API Data Layers](https://developers.google.com/maps/documentation/solar?hl=pt-BR)
- | 1.000 Solicitações | US$ 75 |
+| [API Building Insights](https://developers.google.com/maps/documentation/solar?hl=pt-BR) | 1.000 Solicitações | US$ 10 |
+| [API Data Layers](https://developers.google.com/maps/documentation/solar?hl=pt-BR) | 1.000 Solicitações | US$ 75 |
