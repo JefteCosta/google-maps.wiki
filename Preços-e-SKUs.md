@@ -130,3 +130,10 @@ A calculadora de preços disponível publicamente permite calcular negócios de 
 | [Solar](https://mapsplatform.google.com/intl/pt-BR/maps-products/solar/) | | |
 | [API Building Insights](https://developers.google.com/maps/documentation/solar?hl=pt-BR) | 1.000 Solicitações | US$ 10 |
 | [API Data Layers](https://developers.google.com/maps/documentation/solar?hl=pt-BR) | 1.000 Solicitações | US$ 75 |
+
+## O que é grátis?
+Existem algumas coisas que podem ser usadas gratuitamente com a Plataforma Google Maps, o que, portanto, oferece um grande valor para o cliente.
+
+Os serviços gratuitos são:
+* SDKs móveis sem estilo
+  Inclui um objeto Google Map em modo dinâmico ou lite, não carregado com um ID de mapa, em um SDK do Maps para aplicativos móveis Android ou iOS.
