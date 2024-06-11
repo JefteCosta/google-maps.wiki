@@ -137,3 +137,115 @@ Existem algumas coisas que podem ser usadas gratuitamente com a Plataforma Googl
 Os serviços gratuitos são:
 * SDKs móveis sem estilo
   Inclui um objeto Google Map em modo dinâmico ou lite, não carregado com um ID de mapa, em um SDK do Maps para aplicativos móveis Android ou iOS.
+* Dados básicos
+  Usando o parâmetro de campos em sua solicitação Place Details ou Find Place, você pode limitar a resposta apenas aos campos especificados. Os campos da categoria Básico estão incluídos no custo base da solicitação de Locais e não acarretam nenhum custo adicional.
+* autocompletar
+  Incluído nos Detalhes do local, a solicitação de preenchimento automático está disponível gratuitamente. A chamada subsequente do Place Details é cobrada com base no preço normal do Place Details.
+* Detalhes do local: atualização de ID
+  Use a solicitação Place Details para atualizar IDs de locais obsoletos. Esses tipos de solicitações estão disponíveis gratuitamente.
+* Incorporar API
+  Todas as solicitações da API Maps Embed estão disponíveis gratuitamente e com uso ilimitado.
+
+## SDKs móveis à vontade, se usados ​​sem estilos
+
+
+Um ponto importante a ser observado é que se o mapa estiver sendo carregado por um dos SDKs móveis do Google, ele será gratuito. Os usuários móveis podem carregar o Google Maps, Pan e Zoom prontos para uso o quanto quiserem, sem cobrança. O preço dos SDKs móveis só começa quando uma consulta é enviada de outra API do Maps, como Distance Matrix, Places ou Directions.
+
+Com um ID de mapa, a API Mobile também pode ser usada com estilos de mapa baseados em nuvem. Nesses casos, o valor extra que os clientes obtêm ao usar essa personalização é cobrado usando o SKU do Dynamic Maps pelo mesmo preço da API JavaScript.
+
+## O poder da API incorporada
+
+
+A API Embed é outro serviço gratuito que permite ao usuário colocar um mapa interativo ou panorama do Street View em sua página da web usando uma solicitação simples de protocolo de transferência de hipertexto (HTTP); nenhum JavaScript é necessário. Isso permite que um usuário tenha um mapa interativo simples ou um local, local, rota ou termo de pesquisa colocado na página. Tal como acontece com os SDKs móveis, isso fornece muitas funcionalidades valiosas para os usuários sem nenhum custo e pode ser usado para complementar outras funcionalidades se a quantidade de desenvolvimento e personalização necessária for limitada e a funcionalidade pronta para uso já for fornecida por o widget Incorporar.
+
+
+## Rotas de preços, básicas x avançadas x preferenciais
+
+
+O Routes apresenta vários níveis de preços diferentes que são contabilizados em relação a SKUs individuais no faturamento. Podem ser chamadas básicas, avançadas ou preferenciais, dependendo da API e dos parâmetros utilizados ao fazer a solicitação. Isso independe de eles serem usados ​​diretamente pela API ou por meio do uso de um serviço na API JavaScript.
+
+- As chamadas Directions e Distance Matrix são cobradas em nível avançado se usarem informações de tráfego, mais de 10 waypoints, otimização de waypoint e/ou modificadores de localização.
+
+- Rotas: Compute Routes e Compute Routes Matrix são cobrados no nível avançado se usarem recursos avançados, como entre 11 e 25 pontos de referência, roteamento com reconhecimento de tráfego ou ideal e um modificador de localização, como acostamento da estrada, rumo ou veículo escala.
+
+- Rotas: Compute Routes e Compute Routes Matrix são cobrados no nível preferencial se usarem funcionalidades como rotas de duas rodas, cálculo de pedágio ou informações de tráfego em polilinhas.
+
+Para garantir o uso econômico das APIs da Plataforma Google Maps, é crucial que os desenvolvedores selecionem cuidadosamente chamadas e parâmetros que se alinhem com precisão aos requisitos do cliente. Essa abordagem evita solicitações desnecessárias de dados e possíveis gastos excessivos, otimizando a relação custo-benefício.
+
+## Rotas de preços, número de elementos
+
+
+Ao usar o Distance Matrix ou o Routes API Compute Route Matrix, o faturamento é baseado no número de elementos calculados em uma solicitação, e não no número de chamadas em si. Cada combinação de origem e destino conta como um único elemento. Por exemplo, uma solicitação com duas origens e três destinos seria cobrada por seis elementos. Essa cobrança baseada em elementos se aplica a chamadas básicas e avançadas, mas elas são cobradas e descontadas em SKUs separados.
+
+## Preenchimento automático de preços: sessões x pressionamentos de tecla
+
+
+A API Autocomplete fornece dois métodos para medir seu uso: por sessão ou por pressionamento de tecla. Ao usar um token de sessão, você pode agrupar todas as consultas e recuperações de dados em um pacote, o que simplifica o cálculo, mas tem um custo fixo. Pode haver um motivo pelo qual você deseja ser mais granular na contabilidade e otimizar as chamadas com base no número de caracteres usados ​​para obter respostas do serviço de preenchimento automático. Neste caso, você pode omitir tokens de sessão e pagar por solicitação.
+
+
+O widget Autocomplete na biblioteca Places da API JavaScript usa automaticamente tokens de sessão e eles não precisam ser gerenciados pelo desenvolvedor.
+
+Você pode acessar o exemplo dado em Session Tokens | API de locais | Documentação do Google para desenvolvedores  na página Recursos.
+
+## Exemplo de preço do localizador de lojas
+
+
+Um cliente seu deseja criar um localizador de lojas. Eles querem um recurso que mostre um mapa com todas as lojas próximas do cliente. Eles gostariam de listar suas dez lojas em uma área local de acordo com a distância umas das outras.
+
+
+Em um nível básico, isso exigiria algum carregamento dinâmico de mapas. O cliente está incorporando esse localizador em seu site e, portanto, ele será acessado via desktop.
+
+Eles esperam cerca de 950 carregamentos de mapas dinâmicos por dia (ou 28.500 por mês) em seu localizador de lojas.
+
+O cliente também pode usar a API Routes: Compute Routes Matrix para calcular facilmente a distância até as lojas a partir do local do cliente, proporcionando-lhes uma compreensão fácil do local mais conveniente.
+
+O cliente também deseja ter a funcionalidade de preenchimento automático usando o preenchimento automático de locais para ajudar seus usuários a inserir seus endereços e localizar facilmente as lojas com o mínimo de complicações.
+
+Para facilitar, arredondamos para 29.000 ligações por mês para facilitar o uso na calculadora.
+
+Primeiro, podemos calcular o número de chamadas para 29.000 maploads, 1 por usuário.
+
+
+Então podemos calcular o número de chamadas para as 29.000 chamadas no Autocomplete. Assumiremos detalhes básicos; caso contrário, precisaríamos calcular manualmente a adição de contato e/ou atmosfera.
+
+
+Finalmente, precisamos adicionar o custo das chamadas da matriz de rotas; isso é um pouco mais complexo porque precisamos incluir o número de elementos. Como são 10 lojas, cada matriz deverá incluir os 10 elementos necessários para ligar a partir do único local do cliente (matriz 1 x 10). Portanto, um total de 290.000 elementos foram chamados da matriz de rotas de computação.
+
+
+Finalmente, precisamos remover os US$ 200, que é o crédito mensal que cada conta recebe.
+
+Isso fornece a seguinte estimativa para cálculo:
+
+Pontos de observação de preços
+
+
+Ao definir preços, é importante lembrar esses pontos básicos de controle para que os clientes não tenham surpresas em suas contas e otimizem seu uso de forma adequada.
+
+### Os preços podem variar entre plataformas
+
+Os mapas na web são pagos; Os mapas no Android e iOS são gratuitos.
+
+
+
+### O preço pode variar dependendo de como um serviço é usado
+
+Exemplo 1: Os dados de rotas vêm em dois tipos: Básico e Avançado.
+Exemplo 2: Os dados de lugares vêm em três tipos: Básico, Contato e Atmosfera.
+
+### Os descontos por volume são aplicados a cada serviço de forma independente
+
+Impacto: só porque você atingiu o desconto de Nível 2 para uma API não significa que você o alcançou para qualquer outra API!
+
+# Verificação de conhecimento
+
+Suponha que uma empresa multinacional de comércio eletrônico esteja expandindo seus serviços e estime um aumento no uso de API, projetando um volume mensal de 750.000 consultas para otimizar recursos baseados em localização. Como você aconselharia a empresa a proceder em relação ao potencial preço por volume para serviços de API que excede o limite sugerido de 500.000 consultas por mês?
+
+Selecione um que se aplique e clique em Enviar .
+
+Entre em contato com o setor de vendas para discutir preços por volume para mais de 500.000 consultas por mês.
+
+Suponha que você esteja conversando com um cliente explicando o processo de cobrança da Matriz de Distância e da Matriz de Rotas da API Routes, onde o número de chamadas não é cobrado, mas o número de elementos na chamada. Nesse caso, como você definiria os elementos?
+
+Selecione um que se aplique e clique em Enviar .
+
+O número de elementos é igual ao número de origens multiplicado pelo número de destinos.
